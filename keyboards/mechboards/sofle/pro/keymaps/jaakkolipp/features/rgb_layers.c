@@ -109,6 +109,7 @@ static uint8_t key_category(uint16_t kc) {
         case OLED_TOG:
         case OVL_PIN:
         case CLAUDE_ACK:
+        case COACH_TOG:
             return CAT_SYSTEM;
     }
     if (IS_QK_MOMENTARY(kc) || IS_QK_TOGGLE_LAYER(kc)) {

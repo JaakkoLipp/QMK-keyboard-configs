@@ -15,6 +15,7 @@
 #include "keycodes.h"
 #include "fi_keys.h"
 #include "shared.h"
+#include "coach.h"
 #include "oled_gfx.h"
 #include OLED_FONT_H // static font[]: a private copy for our own text drawing
 
@@ -103,6 +104,21 @@ static void glyph(int16_t x, int16_t y, uint8_t c, draw_mode_t mode) {
     }
 }
 
+// Same font at double size (12x16 cell).
+static void glyph2x(int16_t x, int16_t y, uint8_t c, draw_mode_t mode) {
+    for (uint8_t col = 0; col < OLED_FONT_WIDTH; col++) {
+        const uint8_t bits = pgm_read_byte(&font[(c - OLED_FONT_START) * OLED_FONT_WIDTH + col]);
+        for (uint8_t row = 0; row < OLED_FONT_HEIGHT; row++) {
+            if (bits & (1 << row)) {
+                plot(x + col * 2, y + row * 2, mode);
+                plot(x + col * 2 + 1, y + row * 2, mode);
+                plot(x + col * 2, y + row * 2 + 1, mode);
+                plot(x + col * 2 + 1, y + row * 2 + 1, mode);
+            }
+        }
+    }
+}
+
 static void text(int16_t x, int16_t y, const char *s, draw_mode_t mode) {
     for (; *s; s++, x += OLED_FONT_WIDTH) {
         glyph(x, y, (uint8_t)*s, mode);
@@ -163,6 +179,55 @@ static void gui_cell(int16_t x, int16_t y, bool active) {
     glyph(x + 8, y + 8, top + 0x21, mode);
 }
 
+// A new hint (or a Coach on/off press) stays up for COACH_HINT_MS. Tracked
+// by sequence number so it works the same on both halves.
+static bool coach_hint_active(void) {
+    static uint8_t  last_seq = 0;
+    static uint32_t shown_at = 0;
+    if (g_shared.hint_seq != last_seq) {
+        last_seq = g_shared.hint_seq;
+        shown_at = timer_read32();
+    }
+    return last_seq != 0 && timer_elapsed32(shown_at) < COACH_HINT_MS;
+}
+
+// Replaces the lock indicators and WPM: the symbol at double size and the
+// SYM key that types it, e.g. "(" over "SYM+I".
+static void render_coach_hint(void) {
+    const int16_t top = 87;
+    if (g_shared.hint_symbol == COACH_TOGGLE_FEEDBACK) {
+        text_c(top + 3, "coach", DRAW_ON);
+        badge(top + 19, g_shared.hint_label ? "ON" : "OFF");
+        return;
+    }
+    glyph2x((W - 10) / 2, top, (uint8_t)g_shared.hint_symbol, DRAW_ON);
+
+    const uint8_t label = g_shared.hint_label;
+    char          buf[]  = "SYM+?";
+    switch (label) {
+        case COACH_LABEL_ODIA:
+            buf[4] = 'O';
+            break;
+        case COACH_LABEL_ADIA:
+        case COACH_LABEL_ARNG:
+            buf[4] = 'A';
+            break;
+        default:
+            buf[4] = (char)label;
+            break;
+    }
+    const int16_t y = top + 21;
+    badge(y, buf);
+    // The key letter is the 5th character (columns 26..30); cut umlaut dots
+    // or the ring into the badge above it.
+    if (label == COACH_LABEL_ODIA || label == COACH_LABEL_ADIA) {
+        px(27, y - 1, false);
+        px(29, y - 1, false);
+    } else if (label == COACH_LABEL_ARNG) {
+        px(28, y - 1, false);
+    }
+}
+
 static void render_status(void) {
     uint8_t layer = get_highest_layer(layer_state);
     if (layer > _FUN) {
@@ -188,6 +253,11 @@ static void render_status(void) {
         fill(18, 81, 12, 1, true); // underline: OS mode is forced, not detected
     }
     hline(83);
+
+    if (coach_hint_active()) {
+        render_coach_hint();
+        return;
+    }
 
     // Lock indicators.
     const led_t led = host_keyboard_led_state();

@@ -6,6 +6,7 @@
 #include "qmk_stub.h"
 #include "fi_keys.h"
 #include "shared.h"
+#include "coach.h"
 
 layer_state_t layer_state;
 user_config_t user_config;
@@ -27,6 +28,7 @@ uint8_t  get_oneshot_mods(void) { return oneshot; }
 led_t    host_keyboard_led_state(void) { return leds; }
 uint8_t  get_current_wpm(void) { return wpm; }
 uint32_t timer_read32(void) { return now_ms; }
+uint32_t timer_elapsed32(uint32_t last) { return now_ms - last; }
 uint32_t last_input_activity_elapsed(void) { return 0; }
 bool     is_keyboard_left(void) { return left; }
 bool     is_oled_on(void) { return true; }
@@ -71,6 +73,21 @@ int main(int argc, char **argv) {
         else if (!strcmp(k, "turn")) g_shared.claude_turn_s = n;
         else if (!strcmp(k, "ctx")) g_shared.claude_ctx = n;
         else if (!strcmp(k, "others")) g_shared.claude_others = n;
+        else if (!strcmp(k, "hint")) {
+            g_shared.hint_seq = 1;
+            if (!strcmp(v, "toggle-on") || !strcmp(v, "toggle-off")) {
+                g_shared.hint_symbol = COACH_TOGGLE_FEEDBACK;
+                g_shared.hint_label  = !strcmp(v, "toggle-on");
+            } else {
+                g_shared.hint_symbol = v[0];
+            }
+        }
+        else if (!strcmp(k, "label")) {
+            if (!strcmp(v, "ODIA")) g_shared.hint_label = COACH_LABEL_ODIA;
+            else if (!strcmp(v, "ADIA")) g_shared.hint_label = COACH_LABEL_ADIA;
+            else if (!strcmp(v, "ARNG")) g_shared.hint_label = COACH_LABEL_ARNG;
+            else g_shared.hint_label = v[0];
+        }
     }
     oled_task_user();
     for (size_t i = 0; i < sizeof(buffer); i++) printf("%02x", buffer[i]);

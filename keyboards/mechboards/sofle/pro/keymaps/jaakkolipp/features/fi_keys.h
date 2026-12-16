@@ -20,6 +20,7 @@ typedef union {
         uint8_t os_mode : 2;   // os_mode_t
         bool    nudge_off : 1; // Claude WAIT underglow nudge disabled
         bool    oled_off : 1;  // OLEDs switched off with OLED_TOG
+        bool    coach_on : 1;  // SYM coaching hints on the left OLED (COACH_TOG)
     };
 } user_config_t;
 

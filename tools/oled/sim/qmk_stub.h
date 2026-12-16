@@ -53,6 +53,7 @@ uint8_t  get_oneshot_mods(void);
 led_t    host_keyboard_led_state(void);
 uint8_t  get_current_wpm(void);
 uint32_t timer_read32(void);
+uint32_t timer_elapsed32(uint32_t last);
 uint32_t last_input_activity_elapsed(void);
 bool     is_keyboard_left(void);
 bool     is_oled_on(void);

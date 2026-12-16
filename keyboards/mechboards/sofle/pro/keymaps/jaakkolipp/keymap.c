@@ -12,6 +12,7 @@
 #include "features/shared.h"
 #include "features/host_link.h"
 #include "features/oled.h"
+#include "features/coach.h"
 
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -34,31 +35,34 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                       _______, _______, _______, _______, _______,          KC_P0,    _______, _______, KC_PDOT, TG(_NUM)
     ),
 
-    /* SYM (hold right big thumb): opening brackets left, closing mirrored right.
+    /* SYM (hold right big thumb): the Finnish number row, one row down.
+       Key under a digit = its Shift symbol; one row lower = its AltGr symbol.
+       Unused printed symbols (¤ £ €, blank AltGr spots) became ~ * = ' +.
        Top row: dead keys for accents (left) and typography (right). */
     [_SYM] = LAYOUT(
     FI_SECT, FI_ACUT, FI_GRV,  FI_DIAE, FI_CIRC, FI_TILD,                             FI_EURE, TY_NDSH, TY_MDSH, TY_RDQU, TY_RSQU, TY_DEG,
-    _______, FI_EXLM, FI_AT,   FI_HASH, FI_DLR,  FI_PERC,                             CIRC_LIT,FI_AMPR, FI_ASTR, FI_PLUS, FI_QUES, _______,
-    KC_BSPC, FI_QUOT, FI_LCBR, FI_LPRN, FI_LBRC, FI_EQL,                              FI_SLSH, FI_RBRC, FI_RPRN, FI_RCBR, FI_DQUO, FI_BSLS,
-    _______, GRV_LIT, FI_LABK, FI_PIPE, TILD_LIT,FI_SCLN, _______,          _______,  XXXXXXX, FI_COLN, FI_MINS, FI_RABK, FI_UNDS, _______,
+    _______, FI_EXLM, FI_DQUO, FI_HASH, TILD_LIT,FI_PERC,                             FI_AMPR, FI_SLSH, FI_LPRN, FI_RPRN, FI_EQL,  FI_QUES,
+    KC_BSPC, FI_QUOT, FI_AT,   FI_ASTR, FI_DLR,  FI_EQL,                              FI_PLUS, FI_LCBR, FI_LBRC, FI_RBRC, FI_RCBR, FI_BSLS,
+    _______, FI_LABK, FI_RABK, FI_PIPE, GRV_LIT, CIRC_LIT,_______,          _______,  FI_MINS, ACUT_LIT,FI_SCLN, FI_COLN, FI_UNDS, _______,
                       _______, QK_LLCK, _______, _______, MO(_FUN),         _______,  _______, _______, _______, _______
     ),
 
-    /* NAV (hold left big thumb): arrows right, held mods and editing left. */
+    /* NAV (hold left big thumb): F-keys on the number row (Fn+digit), arrows
+       right, held mods and editing left, delete-word on the bottom corners. */
     [_NAV] = LAYOUT(
-    KC_MUTE, KC_VOLD, KC_VOLU, KC_MPRV, KC_MPLY, KC_MNXT,                             OS_SHOT, OS_DESKL,OS_DESKR,G(KC_L), KC_CALC, XXXXXXX,
-    _______, ALT_TAB, C(KC_PGUP),C(KC_PGDN),A(KC_LEFT),A(KC_RGHT),                    KC_PGUP, KC_HOME, KC_UP,   KC_END,  KC_INS,  _______,
+    _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
+    _______, ALT_TAB, C(KC_PGUP),C(KC_PGDN),A(KC_LEFT),A(KC_RGHT),                    KC_PGUP, KC_HOME, KC_UP,   KC_END,  KC_INS,  KC_F12,
     _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, CW_TOGG,                             KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT, KC_DEL,  _______,
-    _______, C(KC_Z), C(KC_X), C(KC_C), C(KC_V), OS_REDO, _______,          _______,  XXXXXXX, C(KC_LEFT),XXXXXXX,C(KC_RGHT),XXXXXXX,_______,
+    _______, C(KC_Z), C(KC_X), C(KC_C), C(KC_V), OS_REDO, _______,          _______,  C(KC_BSPC),C(KC_LEFT),XXXXXXX,C(KC_RGHT),C(KC_DEL),_______,
                       _______, _______, _______, _______, _______,          MO(_FUN), _______, _______, QK_LLCK, _______
     ),
 
-    /* FUN (NAV + SYM): F-keys in the NUM digit spots, mods on the left. */
+    /* FUN (NAV + SYM): media and system keys right, mouse and mods left. */
     [_FUN] = LAYOUT(
     KC_F13,  KC_F14,  KC_F15,  KC_F16,  KC_F17,  KC_F18,                              KC_F19,  KC_F20,  OVL_PIN, CLAUDE_ACK,KC_SCRL,KC_PAUS,
-    QK_BOOT, MS_WHLU, MS_BTN1, MS_UP,   MS_BTN2, XXXXXXX,                             OS_MODE, KC_F7,   KC_F8,   KC_F9,   KC_F12,  RM_TOGG,
-    _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX,                             KC_CAPS, KC_F4,   KC_F5,   KC_F6,   KC_F11,  RM_NEXT,
-    _______, MS_WHLD, MS_LEFT, MS_DOWN, MS_RGHT, MS_BTN3, _______,          _______,  OLED_TOG,KC_F1,   KC_F2,   KC_F3,   KC_F10,  EE_CLR,
+    QK_BOOT, MS_WHLU, MS_BTN1, MS_UP,   MS_BTN2, XXXXXXX,                             OS_MODE, KC_MPRV, KC_MPLY, KC_MNXT, OS_SHOT, RM_TOGG,
+    _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX,                             KC_CAPS, KC_MUTE, KC_VOLD, KC_VOLU, G(KC_L), RM_NEXT,
+    _______, MS_WHLD, MS_LEFT, MS_DOWN, MS_RGHT, MS_BTN3, _______,          _______,  OLED_TOG,COACH_TOG,KC_CALC, OS_DESKL,OS_DESKR,EE_CLR,
                       _______, QK_LLCK, _______, _______, MO(_FUN),         MO(_FUN), _______, _______, QK_LLCK, _______
     )
 };
@@ -83,7 +87,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed && !IS_ENCODEREVENT(record->event)) {
         shared_count_keystroke();
     }
-    return process_fi_keys(keycode, record) && process_host_keys(keycode, record) && process_oled_keys(keycode, record);
+    return process_coach(keycode, record) && process_fi_keys(keycode, record) && process_host_keys(keycode, record) && process_oled_keys(keycode, record);
 }
 
 layer_state_t layer_state_set_user(layer_state_t state) {
