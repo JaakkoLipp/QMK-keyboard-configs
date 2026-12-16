@@ -73,6 +73,7 @@ NAME_LEGENDS: dict[str, str | list[str]] = {
 EXPR_LEGENDS: dict[str, str | list[str]] = {
     "C(KC_Z)": "Undo", "C(KC_X)": "Cut", "C(KC_C)": "Copy", "C(KC_V)": "Paste",
     "C(KC_LEFT)": ["Word", "←"], "C(KC_RGHT)": ["Word", "→"],
+    "C(KC_BSPC)": ["Bksp", "word"], "C(KC_DEL)": ["Del", "word"],
     "C(KC_PGUP)": ["Tab", "←"], "C(KC_PGDN)": ["Tab", "→"],
     "C(KC_PMNS)": ["Zoom", "-"], "C(KC_PPLS)": ["Zoom", "+"],
     "A(KC_LEFT)": "Back", "A(KC_RGHT)": "Fwd", "G(KC_L)": ["Lock", "screen"],
@@ -84,6 +85,7 @@ CUSTOM_CATEGORIES = {
     "TY_NDSH": "symbol", "TY_MDSH": "symbol", "TY_RDQU": "symbol", "TY_RSQU": "symbol", "TY_DEG": "symbol",
     "OS_REDO": "edit", "OS_SHOT": "system", "OS_DESKL": "nav", "OS_DESKR": "nav", "ALT_TAB": "nav",
     "OS_MODE": "system", "OLED_TOG": "system", "OVL_PIN": "system", "CLAUDE_ACK": "system",
+    "ACUT_LIT": "symbol", "COACH_TOG": "system",
 }  # fmt: skip
 
 FINNISH_COMMENT_FIXES = {"(backslash)": "\\"}

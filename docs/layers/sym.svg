@@ -207,7 +207,7 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(135, 88)" class="key keypos-14">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">@</text>
+<text x="0" y="0" class="key tap">&quot;</text>
 </g>
 <g transform="translate(189, 81)" class="key keypos-15">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
@@ -215,7 +215,7 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(243, 88)" class="key keypos-16">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">$</text>
+<text x="0" y="0" class="key tap">~</text>
 </g>
 <g transform="translate(297, 94)" class="key keypos-17">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
@@ -223,26 +223,27 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(594, 94)" class="key keypos-18">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">^</text>
+<text x="0" y="0" class="key tap">&amp;</text>
 </g>
 <g transform="translate(648, 88)" class="key keypos-19">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">&amp;</text>
+<text x="0" y="0" class="key tap">/</text>
 </g>
 <g transform="translate(702, 81)" class="key keypos-20">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">*</text>
+<text x="0" y="0" class="key tap">(</text>
 </g>
 <g transform="translate(756, 88)" class="key keypos-21">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">+</text>
+<text x="0" y="0" class="key tap">)</text>
 </g>
 <g transform="translate(810, 101)" class="key keypos-22">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">?</text>
+<text x="0" y="0" class="key tap">=</text>
 </g>
-<g transform="translate(864, 108)" class="key trans keypos-23">
-<rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key trans"/>
+<g transform="translate(864, 108)" class="key keypos-23">
+<rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
+<text x="0" y="0" class="key tap">?</text>
 </g>
 <g transform="translate(27, 162)" class="key keypos-24">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
@@ -254,15 +255,15 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(135, 142)" class="key keypos-26">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">{</text>
+<text x="0" y="0" class="key tap">@</text>
 </g>
 <g transform="translate(189, 135)" class="key keypos-27">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">(</text>
+<text x="0" y="0" class="key tap">*</text>
 </g>
 <g transform="translate(243, 142)" class="key keypos-28">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">[</text>
+<text x="0" y="0" class="key tap">$</text>
 </g>
 <g transform="translate(297, 148)" class="key keypos-29">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
@@ -270,23 +271,23 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(594, 148)" class="key keypos-30">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">/</text>
+<text x="0" y="0" class="key tap">+</text>
 </g>
 <g transform="translate(648, 142)" class="key keypos-31">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">]</text>
+<text x="0" y="0" class="key tap">{</text>
 </g>
 <g transform="translate(702, 135)" class="key keypos-32">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">)</text>
+<text x="0" y="0" class="key tap">[</text>
 </g>
 <g transform="translate(756, 142)" class="key keypos-33">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">}</text>
+<text x="0" y="0" class="key tap">]</text>
 </g>
 <g transform="translate(810, 155)" class="key keypos-34">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">&quot;</text>
+<text x="0" y="0" class="key tap">}</text>
 </g>
 <g transform="translate(864, 162)" class="key keypos-35">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
@@ -297,11 +298,11 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(81, 209)" class="key keypos-37">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">`</text>
+<text x="0" y="0" class="key tap">&lt;</text>
 </g>
 <g transform="translate(135, 196)" class="key keypos-38">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">&lt;</text>
+<text x="0" y="0" class="key tap">&gt;</text>
 </g>
 <g transform="translate(189, 189)" class="key keypos-39">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
@@ -309,11 +310,11 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(243, 196)" class="key keypos-40">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">~</text>
+<text x="0" y="0" class="key tap">`</text>
 </g>
 <g transform="translate(297, 202)" class="key keypos-41">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">;</text>
+<text x="0" y="0" class="key tap">^</text>
 </g>
 <g transform="translate(351, 176)" class="key trans keypos-42">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key trans"/>
@@ -323,18 +324,19 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(594, 202)" class="key keypos-44">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
+<text x="0" y="0" class="key tap">-</text>
 </g>
 <g transform="translate(648, 196)" class="key keypos-45">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">:</text>
+<text x="0" y="0" class="key tap">´</text>
 </g>
 <g transform="translate(702, 189)" class="key keypos-46">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">-</text>
+<text x="0" y="0" class="key tap">;</text>
 </g>
 <g transform="translate(756, 196)" class="key keypos-47">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">&gt;</text>
+<text x="0" y="0" class="key tap">:</text>
 </g>
 <g transform="translate(810, 209)" class="key keypos-48">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>

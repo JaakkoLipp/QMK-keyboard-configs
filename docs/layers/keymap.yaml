@@ -138,40 +138,40 @@ layers:
     - {t: "°"}
     - {type: trans}
     - {t: "!"}
-    - {t: "@"}
+    - {t: "\""}
     - {t: "#"}
-    - {t: "$"}
+    - {t: "~"}
     - {t: "%"}
-    - {t: "^"}
     - {t: "&"}
-    - {t: "*"}
-    - {t: "+"}
+    - {t: "/"}
+    - {t: "("}
+    - {t: ")"}
+    - {t: "="}
     - {t: "?"}
-    - {type: trans}
     - {t: "Bksp"}
     - {t: "'"}
-    - {t: "{"}
-    - {t: "("}
-    - {t: "["}
+    - {t: "@"}
+    - {t: "*"}
+    - {t: "$"}
     - {t: "="}
-    - {t: "/"}
+    - {t: "+"}
+    - {t: "{"}
+    - {t: "["}
     - {t: "]"}
-    - {t: ")"}
     - {t: "}"}
-    - {t: "\""}
     - {t: "\\"}
     - {type: trans}
-    - {t: "`"}
     - {t: "<"}
-    - {t: "|"}
-    - {t: "~"}
-    - {t: ";"}
-    - {type: trans}
-    - {type: trans}
-    - ''
-    - {t: ":"}
-    - {t: "-"}
     - {t: ">"}
+    - {t: "|"}
+    - {t: "`"}
+    - {t: "^"}
+    - {type: trans}
+    - {type: trans}
+    - {t: "-"}
+    - {t: "´"}
+    - {t: ";"}
+    - {t: ":"}
     - {t: "_"}
     - {type: trans}
     - {type: trans}
@@ -185,18 +185,18 @@ layers:
     - {type: trans}
     - {type: trans}
   NAV:
-    - {t: "Mute"}
-    - {t: "Vol-"}
-    - {t: "Vol+"}
-    - {t: "Prev"}
-    - {t: "Play"}
-    - {t: "Next"}
-    - {t: "Shot"}
-    - {t: "Desk←"}
-    - {t: "Desk→"}
-    - {t: "Lock", s: "screen"}
-    - {t: "Calc"}
-    - ''
+    - {type: trans}
+    - {t: "F1"}
+    - {t: "F2"}
+    - {t: "F3"}
+    - {t: "F4"}
+    - {t: "F5"}
+    - {t: "F6"}
+    - {t: "F7"}
+    - {t: "F8"}
+    - {t: "F9"}
+    - {t: "F10"}
+    - {t: "F11"}
     - {type: trans}
     - {t: "AltTab"}
     - {t: "Tab", s: "←"}
@@ -208,7 +208,7 @@ layers:
     - {t: "↑"}
     - {t: "End"}
     - {t: "Ins"}
-    - {type: trans}
+    - {t: "F12"}
     - {type: trans}
     - {t: "GUI", type: mod}
     - {t: "Alt", type: mod}
@@ -229,11 +229,11 @@ layers:
     - {t: "Redo"}
     - {type: trans}
     - {type: trans}
-    - ''
+    - {t: "Bksp", s: "word"}
     - {t: "Word", s: "←"}
     - ''
     - {t: "Word", s: "→"}
-    - ''
+    - {t: "Del", s: "word"}
     - {type: trans}
     - {type: trans}
     - {type: trans}
@@ -265,10 +265,10 @@ layers:
     - {t: "RClick"}
     - ''
     - {t: "OS"}
-    - {t: "F7"}
-    - {t: "F8"}
-    - {t: "F9"}
-    - {t: "F12"}
+    - {t: "Prev"}
+    - {t: "Play"}
+    - {t: "Next"}
+    - {t: "Shot"}
     - {t: "RGB", s: "on/off"}
     - {type: trans}
     - {t: "GUI", type: mod}
@@ -277,10 +277,10 @@ layers:
     - {t: "Shift", type: mod}
     - ''
     - {t: "Caps", type: mod}
-    - {t: "F4"}
-    - {t: "F5"}
-    - {t: "F6"}
-    - {t: "F11"}
+    - {t: "Mute"}
+    - {t: "Vol-"}
+    - {t: "Vol+"}
+    - {t: "Lock", s: "screen"}
     - {t: "RGB", s: "mode+"}
     - {type: trans}
     - {t: "Whl↓"}
@@ -291,10 +291,10 @@ layers:
     - {type: trans}
     - {type: trans}
     - {t: "OLED"}
-    - {t: "F1"}
-    - {t: "F2"}
-    - {t: "F3"}
-    - {t: "F10"}
+    - {t: "Coach"}
+    - {t: "Calc"}
+    - {t: "Desk←"}
+    - {t: "Desk→"}
     - {t: "EEClr"}
     - {type: trans}
     - {t: "Lock", type: mod}

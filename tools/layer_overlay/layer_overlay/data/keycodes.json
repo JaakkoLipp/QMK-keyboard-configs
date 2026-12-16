@@ -1232,9 +1232,17 @@
   "0x011D": [
    "Undo"
   ],
+  "0x012A": [
+   "Bksp",
+   "word"
+  ],
   "0x014B": [
    "Tab",
    "←"
+  ],
+  "0x014C": [
+   "Del",
+   "word"
   ],
   "0x014E": [
    "Tab",
@@ -1463,6 +1471,12 @@
   ],
   "0x7E50": [
    "Nudge"
+  ],
+  "0x7E51": [
+   "´"
+  ],
+  "0x7E52": [
+   "Coach"
   ]
  },
  "categories": {
@@ -1482,7 +1496,9 @@
   "0x7E4D": "system",
   "0x7E4E": "system",
   "0x7E4F": "system",
-  "0x7E50": "system"
+  "0x7E50": "system",
+  "0x7E51": "symbol",
+  "0x7E52": "system"
  },
  "ranges": {
   "QK_BASIC": [

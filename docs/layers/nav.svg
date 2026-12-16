@@ -145,53 +145,52 @@ rect.mod { fill: #e0e7ff; }
 <g transform="translate(30, 0)" class="layer-NAV">
 <text x="0" y="28" class="label" id="NAV">NAV</text>
 <g transform="translate(0, 56)">
-<g transform="translate(27, 54)" class="key keypos-0">
-<rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Mute</text>
+<g transform="translate(27, 54)" class="key trans keypos-0">
+<rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key trans"/>
 </g>
 <g transform="translate(81, 47)" class="key keypos-1">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Vol-</text>
+<text x="0" y="0" class="key tap">F1</text>
 </g>
 <g transform="translate(135, 34)" class="key keypos-2">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Vol+</text>
+<text x="0" y="0" class="key tap">F2</text>
 </g>
 <g transform="translate(189, 27)" class="key keypos-3">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Prev</text>
+<text x="0" y="0" class="key tap">F3</text>
 </g>
 <g transform="translate(243, 34)" class="key keypos-4">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Play</text>
+<text x="0" y="0" class="key tap">F4</text>
 </g>
 <g transform="translate(297, 40)" class="key keypos-5">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Next</text>
+<text x="0" y="0" class="key tap">F5</text>
 </g>
 <g transform="translate(594, 40)" class="key keypos-6">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Shot</text>
+<text x="0" y="0" class="key tap">F6</text>
 </g>
 <g transform="translate(648, 34)" class="key keypos-7">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Desk←</text>
+<text x="0" y="0" class="key tap">F7</text>
 </g>
 <g transform="translate(702, 27)" class="key keypos-8">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Desk→</text>
+<text x="0" y="0" class="key tap">F8</text>
 </g>
 <g transform="translate(756, 34)" class="key keypos-9">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Lock</text>
-<text x="0" y="-23" class="key shifted"><tspan style="font-size: 83%">screen</tspan></text>
+<text x="0" y="0" class="key tap">F9</text>
 </g>
 <g transform="translate(810, 47)" class="key keypos-10">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Calc</text>
+<text x="0" y="0" class="key tap">F10</text>
 </g>
 <g transform="translate(864, 54)" class="key keypos-11">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
+<text x="0" y="0" class="key tap">F11</text>
 </g>
 <g transform="translate(27, 108)" class="key trans keypos-12">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key trans"/>
@@ -238,8 +237,9 @@ rect.mod { fill: #e0e7ff; }
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
 <text x="0" y="0" class="key tap">Ins</text>
 </g>
-<g transform="translate(864, 108)" class="key trans keypos-23">
-<rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key trans"/>
+<g transform="translate(864, 108)" class="key keypos-23">
+<rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
+<text x="0" y="0" class="key tap">F12</text>
 </g>
 <g transform="translate(27, 162)" class="key trans keypos-24">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key trans"/>
@@ -319,6 +319,8 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(594, 202)" class="key keypos-44">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
+<text x="0" y="0" class="key tap">Bksp</text>
+<text x="0" y="-23" class="key shifted">word</text>
 </g>
 <g transform="translate(648, 196)" class="key keypos-45">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
@@ -335,6 +337,8 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(810, 209)" class="key keypos-48">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
+<text x="0" y="0" class="key tap">Del</text>
+<text x="0" y="-23" class="key shifted">word</text>
 </g>
 <g transform="translate(864, 216)" class="key trans keypos-49">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key trans"/>
