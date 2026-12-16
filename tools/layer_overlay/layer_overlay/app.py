@@ -9,20 +9,41 @@ from __future__ import annotations
 import logging
 import time
 
-from PySide6.QtCore import QObject, QPointF, QRectF, Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QAction, QColor, QCursor, QFont, QGuiApplication, QIcon, QPainter, QPixmap
+from PySide6.QtCore import (
+    QAbstractAnimation,
+    QEasingCurve,
+    QObject,
+    QParallelAnimationGroup,
+    QPoint,
+    QPointF,
+    QPropertyAnimation,
+    QRect,
+    QRectF,
+    QSettings,
+    Qt,
+    QThread,
+    QTimer,
+    Signal,
+)
+from PySide6.QtGui import QAction, QActionGroup, QColor, QCursor, QGuiApplication, QIcon, QLinearGradient, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon, QWidget
 
 from . import autostart, protocol
 from .claude import ClaudeTracker, UdpListener
 from .hid_link import ForeignTraffic, HidLink
-from .render import KeymapData, paint_layer, paint_sheet
+from .render import GLASS_BOTTOM, GLASS_TOP, KeymapData, chamfer, glow_stroke, glow_text, mono_font, paint_layer, paint_sheet, with_alpha
 
 log = logging.getLogger(__name__)
 
 SHOW_DELAY_MS = 200  # a layer must be held this long before the overlay shows
 POLL_MS = 30
 OVERLAY_WIDTH = 0.46  # of the screen width
+FADE_IN_MS = 160
+FADE_OUT_MS = 110
+RISE_PX = 10  # the overlay floats up this far as it fades in
+
+SETTINGS_ORG, SETTINGS_APP = "JaakkoLipp", "SofleLayerOverlay"
+OPACITY_CHOICES = (1.0, 0.85, 0.7, 0.55)
 
 
 class Worker(QThread):
@@ -101,21 +122,68 @@ class OverlayWindow(QWidget):
         self.data = data
         self.layer = 0
         self.locked = False
+        self.opacity = 1.0  # user setting; windowOpacity is only used for fades
+        self._anim: QParallelAnimationGroup | None = None
+        self._hiding = False
 
-    def show_layer(self, layer: int, locked: bool) -> None:
-        self.layer, self.locked = layer, locked
+    def _target_geometry(self) -> QRect:
         screen = QGuiApplication.screenAt(QCursor.pos()) or QGuiApplication.primaryScreen()
         geo = screen.availableGeometry()
         width = int(geo.width() * OVERLAY_WIDTH)
         height = int(width / self.data.aspect() * 1.18)
-        self.setGeometry(geo.left() + (geo.width() - width) // 2, geo.bottom() - height - 40, width, height)
-        self.update()
+        return QRect(geo.left() + (geo.width() - width) // 2, geo.bottom() - height - 40, width, height)
+
+    def show_layer(self, layer: int, locked: bool) -> None:
+        self.layer, self.locked = layer, locked
+        if self.isVisible() and not self._hiding:
+            self.update()  # already up: just switch the drawing
+            return
+        self._stop_animation()
+        target = self._target_geometry()
+        self.setGeometry(target.translated(0, RISE_PX))
+        self.setWindowOpacity(0.0)
         self.show()
         self.raise_()
+        self._animate(target.topLeft(), 1.0, FADE_IN_MS, QEasingCurve.Type.OutCubic)
+
+    def fade_out(self) -> None:
+        if not self.isVisible() or self._hiding:
+            return
+        self._stop_animation()
+        self._hiding = True
+        self._animate(self.pos() + QPoint(0, RISE_PX // 2), 0.0, FADE_OUT_MS, QEasingCurve.Type.InCubic, self._finish_hide)
+
+    def _finish_hide(self) -> None:
+        self._hiding = False
+        self.hide()
+
+    def _animate(self, pos: QPoint, opacity: float, ms: int, curve: QEasingCurve.Type, on_done=None) -> None:
+        group = QParallelAnimationGroup(self)
+        for prop, end in ((b"pos", pos), (b"windowOpacity", opacity)):
+            anim = QPropertyAnimation(self, prop, group)
+            anim.setDuration(ms)
+            anim.setEndValue(end)
+            anim.setEasingCurve(curve)
+            group.addAnimation(anim)
+
+        def finished() -> None:
+            self._anim = None
+            if on_done:
+                on_done()
+
+        group.finished.connect(finished)
+        self._anim = group
+        group.start(QAbstractAnimation.DeletionPolicy.DeleteWhenStopped)
+
+    def _stop_animation(self) -> None:
+        if self._anim is not None:
+            self._anim.stop()
+            self._anim = None
+        self._hiding = False
 
     def paintEvent(self, event) -> None:  # noqa: N802 - Qt API
         p = QPainter(self)
-        paint_layer(p, QRectF(self.rect()), self.data, self.layer, locked=self.locked)
+        paint_layer(p, QRectF(self.rect()), self.data, self.layer, locked=self.locked, opacity=self.opacity)
         p.end()
 
 
@@ -135,29 +203,33 @@ class BadgeWindow(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.text = ""
         self.color = QColor("#3b82f6")
+        self.opacity = 1.0
 
     def show_text(self, text: str, color: QColor) -> None:
-        self.text, self.color = text, color
+        self.text, self.color = text, QColor(color).lighter(125)
         screen = QGuiApplication.screenAt(QCursor.pos()) or QGuiApplication.primaryScreen()
         geo = screen.availableGeometry()
-        self.setGeometry(geo.right() - 150, geo.bottom() - 70, 130, 44)
+        self.setGeometry(geo.right() - 160, geo.bottom() - 82, 140, 58)
         self.update()
         self.show()
 
     def paintEvent(self, event) -> None:  # noqa: N802 - Qt API
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setOpacity(self.opacity)
+        r = QRectF(self.rect()).adjusted(7, 7, -7, -7)
+        path = chamfer(r, r.height() * 0.3)
+        body = QLinearGradient(r.topLeft(), r.bottomLeft())
+        body.setColorAt(0, GLASS_TOP)
+        body.setColorAt(1, GLASS_BOTTOM)
+        p.fillPath(path, body)
+        glow_stroke(p, path, self.color)
+        dot = QPointF(r.left() + 19, r.center().y())
         p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(17, 20, 28, 225))
-        p.drawRoundedRect(QRectF(self.rect()), 22, 22)
-        p.setBrush(self.color)
-        p.drawEllipse(QPointF(24, 22), 7, 7)
-        font = QFont()
-        font.setBold(True)
-        font.setPixelSize(18)
-        p.setFont(font)
-        p.setPen(QColor("#f8fafc"))
-        p.drawText(QRectF(40, 0, 90, 44), Qt.AlignmentFlag.AlignVCenter, self.text)
+        for radius, alpha in ((9.0, 40), (6.0, 90), (3.8, 255)):
+            p.setBrush(with_alpha(self.color, alpha))
+            p.drawEllipse(dot, radius, radius)
+        glow_text(p, QRectF(r.left() + 32, r.top(), r.width() - 38, r.height()), self.text, self.color, mono_font(17, bold=True, spacing=115))
         p.end()
 
 
@@ -168,14 +240,17 @@ class SheetWindow(QWidget):
         super().__init__(None, Qt.WindowType.Window | Qt.WindowType.WindowStaysOnTopHint)
         self.setWindowTitle("Sofle layers")
         self.data = data
-        width = 900
+        width = 960
         layer_h = int(width / data.aspect() * 1.18)
-        self.resize(width, layer_h * len(data.codes) + 10 * (len(data.codes) + 1))
+        self.resize(width, layer_h * len(data.codes) + 14 * (len(data.codes) + 1))
 
     def paintEvent(self, event) -> None:  # noqa: N802 - Qt API
         p = QPainter(self)
-        p.fillRect(self.rect(), QColor("#0b0d12"))
-        paint_sheet(p, QRectF(self.rect()).adjusted(10, 10, -10, -10), self.data)
+        backdrop = QLinearGradient(QPointF(0, 0), QPointF(0, self.height()))
+        backdrop.setColorAt(0, QColor("#070a12"))
+        backdrop.setColorAt(1, QColor("#0d1020"))
+        p.fillRect(self.rect(), backdrop)
+        paint_sheet(p, QRectF(self.rect()).adjusted(14, 14, -14, -14), self.data)
         p.end()
 
 
@@ -210,6 +285,10 @@ class Controller(QObject):
         self.delay = QTimer(self)
         self.delay.setSingleShot(True)
         self.delay.timeout.connect(self._show_pending)
+        self.settings = QSettings(SETTINGS_ORG, SETTINGS_APP)
+        self.instant = bool(self.settings.value("overlay/instant", False, type=bool))
+        opacity = float(self.settings.value("overlay/opacity", 1.0, type=float))
+        self._apply_opacity(opacity)
 
         self.tray = QSystemTrayIcon(tray_icon(data.color(0), False))
         menu = QMenu()
@@ -217,6 +296,17 @@ class Controller(QObject):
         self.enable_action = QAction("Overlay on held layers", menu, checkable=True, checked=True)
         self.enable_action.toggled.connect(self._set_enabled)
         menu.addAction(self.enable_action)
+        self.instant_action = QAction("Show layers instantly (learning mode)", menu, checkable=True, checked=self.instant)
+        self.instant_action.toggled.connect(self._set_instant)
+        menu.addAction(self.instant_action)
+        opacity_menu = menu.addMenu("Overlay opacity")
+        self.opacity_group = QActionGroup(opacity_menu)
+        self.opacity_group.setExclusive(True)
+        for value in OPACITY_CHOICES:
+            action = QAction(f"{round(value * 100)} %", opacity_menu, checkable=True, checked=abs(value - opacity) < 0.01)
+            action.triggered.connect(lambda _checked=False, v=value: self._set_opacity(v))
+            self.opacity_group.addAction(action)
+            opacity_menu.addAction(action)
         self.autostart_action = QAction("Start at login", menu, checkable=True, checked=autostart.enabled())
         self.autostart_action.toggled.connect(lambda on: autostart.enable() if on else autostart.disable())
         menu.addAction(self.autostart_action)
@@ -232,7 +322,20 @@ class Controller(QObject):
     def _set_enabled(self, on: bool) -> None:
         self.enabled = on
         if not on:
-            self.overlay.hide()
+            self.overlay.fade_out()
+
+    def _set_instant(self, on: bool) -> None:
+        self.instant = on
+        self.settings.setValue("overlay/instant", on)
+
+    def _set_opacity(self, value: float) -> None:
+        self.settings.setValue("overlay/opacity", value)
+        self._apply_opacity(value)
+
+    def _apply_opacity(self, value: float) -> None:
+        self.overlay.opacity = self.badge.opacity = value
+        self.overlay.update()
+        self.badge.update()
 
     def toggle_sheet(self) -> None:
         self.sheet.setVisible(not self.sheet.isVisible())
@@ -247,7 +350,7 @@ class Controller(QObject):
     def on_state(self, st: protocol.State | None) -> None:
         self.state = st
         if st is None:
-            self.overlay.hide()
+            self.overlay.fade_out()
             self.badge.hide()
             self.tray.setIcon(tray_icon(self.data.color(0), False))
             self.tray.setToolTip("Sofle: not connected")
@@ -273,13 +376,13 @@ class Controller(QObject):
         if layer == 0 or toggled_only or not self.enabled:
             self.delay.stop()
             self.pending_layer = None
-            self.overlay.hide()
+            self.overlay.fade_out()
             return
         if self.overlay.isVisible():
             self.overlay.show_layer(layer, st.locked(layer))
         elif self.pending_layer != layer:
             self.pending_layer = layer
-            self.delay.start(SHOW_DELAY_MS)
+            self.delay.start(0 if self.instant else SHOW_DELAY_MS)
 
     def _show_pending(self) -> None:
         st = self.state
