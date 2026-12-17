@@ -20,4 +20,5 @@ SRC += features/fi_keys.c \
        features/shared.c \
        features/host_link.c \
        features/oled.c \
-       features/rgb_layers.c
+       features/rgb_layers.c \
+       features/coach.c

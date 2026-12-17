@@ -153,6 +153,10 @@ bool process_fi_keys(uint16_t keycode, keyrecord_t *record) {
             dead_key = FI_TILD;
             tap_clean(tap_dead_literal);
             return false;
+        case ACUT_LIT:
+            dead_key = FI_ACUT;
+            tap_clean(tap_dead_literal);
+            return false;
 
         case TY_NDSH: // – AltGr+-
             send_typography(RALT(KC_SLSH), "0150");

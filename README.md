@@ -15,6 +15,20 @@ for programming, Finnish writing and numpad work.
 
 Keymap: [`keyboards/mechboards/sofle/pro/keymaps/jaakkolipp`](keyboards/mechboards/sofle/pro/keymaps/jaakkolipp)
 
+**Printable cheat sheet:** [`docs/cheatsheet.pdf`](docs/cheatsheet.pdf) (A4, all layers). Handy beside the keyboard while you learn the layout.
+
+### What's new in v2
+
+A focused round of keymap improvements and polish. BASE, the thumbs, NUM and the knobs are unchanged.
+
+| Area | Change |
+|---|---|
+| SYM | Follows the Finnish number row: the key **under a digit** types that digit's Shift symbol, one row lower its AltGr symbol. `(` is SYM+I because Shift+8 is `(`. |
+| NAV | F1–F12 on the number row, like a laptop's Fn+digit; delete-word keys (Ctrl+Backspace / Ctrl+Delete) on the bottom corners. |
+| FUN | Media, screenshot, lock and desktop keys now live in the right-hand block. |
+| Switching hints | Optional: type a symbol the old way and the left screen shows where it is on SYM. Off by default; FUN `Coach` turns it on. |
+| Overlay | New floating "hologram glass" look, a learning mode that shows layers instantly, and an opacity setting. |
+
 ### Layers
 
 The images are generated from `keymap.c`, so they always match the firmware.
@@ -24,9 +38,9 @@ Yellow keys are held to reach the layer; empty keys fall through to the layer be
 |---|---|---|
 | **BASE** | default | Finnish QWERTY |
 | **SYM** | hold right big thumb | every awkward Finnish character, with no dead keys |
-| **NAV** | hold left big thumb | arrows on the right; held modifiers and editing on the left |
+| **NAV** | hold left big thumb | F-keys, arrows and editing; held modifiers on the left |
 | **NUM** | tap the far-right thumb key (toggle) | numpad on the right; spreadsheet keys on the left |
-| **FUN** | hold NAV + SYM | F-keys, mouse keys, RGB, system |
+| **FUN** | hold NAV + SYM | media, mouse keys, RGB, system |
 
 ![BASE](docs/layers/base.svg)
 
@@ -39,18 +53,27 @@ Yellow keys are held to reach the layer; empty keys fall through to the layer be
 
 ![SYM](docs/layers/sym.svg)
 
-**SYM** layout:
-- **Brackets are mirrored:** `{ ( [` on the left hand, `] ) }` in the same spots on the right. Every bracket pair (`()`, `({`, `});`, `])`) is typed with alternating hands or different fingers.
-- **Top row** follows the US shifted digits (`! @ # $ % ^ & * +`), the order most programming docs assume.
-- **`^`, `` ` `` and `~` type the character directly**, with no dead-key Space needed.
+**SYM** follows one rule: the key **under a digit** gives that digit's **Shift** symbol, and one row lower gives its **AltGr** symbol. Anything printed on a Finnish number row is where you'd expect it:
+
+| Digit | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 0 | + |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Top row (Shift) | `!` | `"` | `#` | `~`* | `%` | `&` | `/` | `(` | `)` | `=` | `?` |
+| Home row (AltGr) | `'`* | `@` | `*`* | `$` | `=`* | `+`* | `{` | `[` | `]` | `}` | `\` |
+
+\* Symbols you'd never use (¤, £, € and the empty AltGr spots) are swapped for frequent ones on strong home-row keys; `=` is on both G and P.
+
+- **Bottom row:** `< > |` on Z X C (that key sits left of Z on a Finnish keyboard), and `` ` `` `^` `´` that type directly with no dead-key Space. `; : _` sit on `, . -`, exactly where Shift puts them, and `-` is on N for `->`.
 - **Row 0** holds the real dead keys for é ü ñ è ê on the left and Finnish typography on the right: `€ – — ” ’ °`. On Linux these use the Finnish layout's own AltGr combinations; on Windows they use Alt+numpad codes.
+- **Backspace** is on the Caps spot while SYM is held.
 
 ![NAV](docs/layers/nav.svg)
 
 **NAV** layout:
+- **F-keys** on the number row, like a laptop's Fn+digit: F1–F10 under 1–0, F11 on `+` and F12 below it.
 - **Arrows** form an inverted T. Home/End and PgUp/PgDn sit around them.
 - **Left home row = GUI Alt Ctrl Shift** (plain held modifiers, no timing). For example: hold NAV + D + F, then tap → to select a word.
-- **Bottom row:** Undo Cut Copy Paste Redo.
+- **Bottom row:** Undo Cut Copy Paste Redo on the left; on the right, word jumps under ← and →, with **delete word** (Ctrl+Backspace, Ctrl+Delete) on the outer corners.
+- **Modifiers with F-keys:** hold NAV and the modifier, then the F-key, e.g. Alt+F4 = NAV + S + 4.
 - **Top row:** browser tabs, Back/Forward, and a "super Alt-Tab" key that holds Alt while you keep tapping.
 - **OS-aware keys:** Redo, screenshot and desktop switching send the right shortcut for the current OS.
 
@@ -65,15 +88,14 @@ Yellow keys are held to reach the layer; empty keys fall through to the layer be
 ![FUN](docs/layers/fun.svg)
 
 **FUN** layout:
-- **F-keys:** F1–F12 sit where the digits are on NUM (F7 F8 F9 above F4 F5 F6 above F1 F2 F3).
-- **Modifiers:** the left home row holds GUI, Alt, Ctrl and Shift, so Alt+F4, Shift+F5 and Ctrl+Shift+F10 work.
+- **Right hand:** media (Prev, Play, Next, Mute, Vol−, Vol+), screenshot, lock screen, calculator and desktop ← / →.
+- **Left hand:** mouse keys, with GUI, Alt, Ctrl and Shift on the home row for Ctrl+click and the like.
+- **Number row:** F13–F20 for app hotkeys. F21–F23 are left out on purpose: Linux maps them to touchpad on/off.
 - **Also here:**
-  - mouse keys
   - RGB controls
   - `Boot` (bootloader) and `EEClr`
   - the **OS** key, which cycles auto / Windows / Linux if detection guesses wrong
-  - OLED on/off, overlay pin, and the Claude nudge on/off
-- **F21–F23 are left out on purpose:** Linux maps them to touchpad on/off.
+  - OLED on/off, overlay pin, the Claude nudge on/off, and **Coach** (switching hints)
 
 **Layer lock:**
 - The `Lock` thumb key keeps the current layer on after you let go.
@@ -106,6 +128,9 @@ Yellow keys are held to reach the layer; empty keys fall through to the layer be
 - **Modifiers:** Shift, Ctrl, Alt and GUI, drawn solid while held. GUI shows the Windows logo or Tux depending on the detected OS; a line under it means the OS was set by hand.
 - **Lock indicators:** `CAPS`, `WORD` (Caps Word) and `NUM`.
 - **Typing speed.**
+- **Switching hints** (off by default; FUN `Coach` turns them on and off, and the screen confirms with "coach ON/OFF"):
+  - When you type a symbol the old way (Shift or AltGr + a key), the bottom of the screen shows it for about 3 seconds with the SYM key that types it, e.g. `(` over `SYM+I`.
+  - No hint for `; : _`, because SYM uses the same keys as Shift for them.
 
 **Right half: fun.**
 - **Clock:** sent by the overlay app. Without the app it shows uptime.
@@ -140,12 +165,15 @@ The underglow takes the layer colour. Caps Lock and Caps Word light the Shift ke
 
 ### On-screen layer overlay
 
-[`tools/layer_overlay`](tools/layer_overlay) is a small Windows/Linux app. When you hold a layer key for 200 ms, a picture of that layer appears at the bottom of the screen. The picture is click-through and never takes focus.
+[`tools/layer_overlay`](tools/layer_overlay) is a small Windows/Linux app. When you hold a layer key for 200 ms, that layer floats up at the bottom of the screen as see-through "hologram glass" keys, tinted by what each key does. It is click-through, never takes focus, and fades away when you let go.
 
 ![Overlay](docs/overlay/example_sym.png)
 
 - **Locked layers** stay on screen. NUM shows a small corner badge instead.
 - **Tray icon:** shows the layer colour. Click it, or press the FUN `Ovl` key, for a cheat sheet of every layer.
+- **Tray options:**
+  - **Show layers instantly (learning mode):** no 200 ms wait, handy while you learn the layout.
+  - **Overlay opacity:** 100, 85, 70 or 55 %.
 - **Live keymap:** the app reads the keymap from the keyboard over VIA, so remaps made in VIA show up too.
 - **Clock and Claude status:** the app sends the time and the Claude Code status to the keyboard.
 
@@ -212,7 +240,7 @@ qmk compile -kb mechboards/sofle/pro -km jaakkolipp
 
 | To change… | Edit | Then |
 |---|---|---|
-| keys | `keymap.c` | push; CI rebuilds the firmware and redraws `docs/layers` and the overlay data. To regenerate locally: `python tools/keymap/gen_layers.py --draw` |
+| keys | `keymap.c` | push; CI rebuilds the firmware and redraws `docs/layers`, the cheat sheet PDF and the overlay data. To regenerate locally: `python tools/keymap/gen_layers.py --draw` |
 | OLED graphics | `tools/oled/gen_gfx.py` | run `python tools/oled/gen_gfx.py` |
 | OLED layout | `features/oled.c` | check with `python tools/oled/preview.py` |
 

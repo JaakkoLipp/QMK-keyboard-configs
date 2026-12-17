@@ -40,6 +40,9 @@ typedef struct __attribute__((packed)) {
     uint16_t claude_turn_s; // seconds since the current turn started
     uint8_t  claude_ctx;    // context window used %, 0xFF = unknown
     uint8_t  claude_others; // other sessions currently active
+    uint8_t  hint_seq;      // coaching: changes on every new hint, 0 = none yet
+    char     hint_symbol;   // coaching: symbol typed the old way (0 = on/off feedback)
+    uint8_t  hint_label;    // coaching: SYM key letter or coach_label
 } shared_t;
 
 _Static_assert(sizeof(shared_t) <= 32, "split RPC payload limit");

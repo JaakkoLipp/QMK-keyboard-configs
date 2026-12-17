@@ -37,7 +37,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install tools
-        run: pip install qmk keymap-drawer==0.23.0 pytest
+        run: |
+          sudo apt-get install -y librsvg2-bin
+          pip install qmk keymap-drawer==0.23.0 pytest
 
       - name: Generate layer data and images
         run: |

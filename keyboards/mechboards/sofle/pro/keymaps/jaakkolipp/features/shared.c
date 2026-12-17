@@ -6,6 +6,7 @@
 #include "transactions.h"
 #include "fi_keys.h"
 #include "host_link.h"
+#include "coach.h"
 
 #define SHARED_MIN_INTERVAL 100   // ms between sends when something changed
 #define SHARED_KEEPALIVE    1000  // resend at least this often (slave reboot)
@@ -50,6 +51,7 @@ void shared_housekeeping(void) {
     s.user_config = user_config.raw & 0xFF;
     s.keystrokes  = keystrokes;
     host_link_fill(&s);
+    coach_fill(&s);
 
     static bool     pending   = true;
     static uint32_t last_send = 0;

@@ -39,6 +39,9 @@ enum custom_keycodes {
     OLED_TOG,   // legend: OLED
     OVL_PIN,    // legend: Ovl
     CLAUDE_ACK, // legend: Nudge
+    // v2 additions, appended so the codes above keep their numbers.
+    ACUT_LIT,  // legend: ´
+    COACH_TOG, // legend: Coach
 };
 
 // Caps-lock position: tap for Esc, hold for Ctrl.

@@ -7,7 +7,7 @@ features/keycodes.h), evaluates every key to its 16-bit QMK keycode and writes:
   tools/layer_overlay/layer_overlay/data/layers.json    layout + per-layer codes
   tools/layer_overlay/layer_overlay/data/keycodes.json  code -> legend tables
   docs/layers/keymap.yaml                               keymap-drawer input
-  docs/layers/*.svg                                     (with --draw)
+  docs/layers/*.svg, docs/cheatsheet.pdf                (with --draw)
 
 Needs a qmk_firmware checkout for the keycode spec, keymap_finnish.h and the
 keyboard's physical layout: --qmk, $QMK_HOME, `qmk env QMK_FIRMWARE` or
@@ -34,6 +34,7 @@ KEYMAP_C = KEYMAP_DIR / "keymap.c"
 KEYCODES_H = KEYMAP_DIR / "features/keycodes.h"
 OVERLAY_DATA = ROOT / "tools/layer_overlay/layer_overlay/data"
 DOCS = ROOT / "docs/layers"
+CHEAT_SHEET = ROOT / "docs/cheatsheet.pdf"
 INFO_JSON = Path(__file__).resolve().parent / "sofle_pro_info.json"
 DRAWER_CONFIG = Path(__file__).resolve().parent / "drawer_config.yaml"
 KEYBOARD = "mechboards/sofle/pro"
@@ -73,6 +74,7 @@ NAME_LEGENDS: dict[str, str | list[str]] = {
 EXPR_LEGENDS: dict[str, str | list[str]] = {
     "C(KC_Z)": "Undo", "C(KC_X)": "Cut", "C(KC_C)": "Copy", "C(KC_V)": "Paste",
     "C(KC_LEFT)": ["Word", "←"], "C(KC_RGHT)": ["Word", "→"],
+    "C(KC_BSPC)": ["Bksp", "word"], "C(KC_DEL)": ["Del", "word"],
     "C(KC_PGUP)": ["Tab", "←"], "C(KC_PGDN)": ["Tab", "→"],
     "C(KC_PMNS)": ["Zoom", "-"], "C(KC_PPLS)": ["Zoom", "+"],
     "A(KC_LEFT)": "Back", "A(KC_RGHT)": "Fwd", "G(KC_L)": ["Lock", "screen"],
@@ -84,6 +86,7 @@ CUSTOM_CATEGORIES = {
     "TY_NDSH": "symbol", "TY_MDSH": "symbol", "TY_RDQU": "symbol", "TY_RSQU": "symbol", "TY_DEG": "symbol",
     "OS_REDO": "edit", "OS_SHOT": "system", "OS_DESKL": "nav", "OS_DESKR": "nav", "ALT_TAB": "nav",
     "OS_MODE": "system", "OLED_TOG": "system", "OVL_PIN": "system", "CLAUDE_ACK": "system",
+    "ACUT_LIT": "symbol", "COACH_TOG": "system",
 }  # fmt: skip
 
 FINNISH_COMMENT_FIXES = {"(backslash)": "\\"}
@@ -351,6 +354,19 @@ def draw(yaml_path: Path, layer_names: list[str]) -> None:
     for target, select in targets.items():
         with open(DOCS / f"{target}.svg", "w", encoding="utf-8") as out:
             subprocess.run([keymap, *cfg, "draw", str(yaml_path), *select], check=True, stdout=out, cwd=ROOT)
+    cheat_sheet()
+
+
+def cheat_sheet() -> None:
+    """Printable A4 PDF of all layers (docs/cheatsheet.pdf), if rsvg-convert exists."""
+    rsvg = shutil.which("rsvg-convert")
+    if not rsvg:
+        print("rsvg-convert not found; skipped docs/cheatsheet.pdf (apt install librsvg2-bin)")
+        return
+    # A fixed date keeps the PDF byte-identical between runs.
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1767225600")
+    page = ["--page-width", "210mm", "--page-height", "297mm", "--height", "277mm", "--keep-aspect-ratio", "--top", "10mm", "--left", "35mm"]
+    subprocess.run([rsvg, "-f", "pdf", *page, "-o", str(CHEAT_SHEET), str(DOCS / "all.svg")], check=True, env=env)
 
 
 def main() -> None:
