@@ -66,8 +66,23 @@ def test_sym_follows_the_finnish_number_row(generated):
 def test_nav_has_f_keys_on_the_number_row(generated):
     nav = legends_of(generated, "NAV")
     assert nav[1:6] == ["F1", "F2", "F3", "F4", "F5"]
-    assert nav[6:12] == ["F6", "F7", "F8", "F9", "F10", "F11"]
-    assert nav[23] == "F12"  # right edge, below F11
+    assert nav[6:11] == ["F6", "F7", "F8", "F9", "F10"]
+    assert [nav[23], nav[35]] == ["F11", "F12"]  # right edge, under Backspace
+
+
+def test_backspace_is_top_right_on_typing_layers(generated):
+    # Index 11 is the outer end of the number row, where ANSI has Backspace.
+    for name in ("BASE", "NUM", "SYM", "NAV"):
+        assert legends_of(generated, name)[11] == "Bksp", name
+    assert legends_of(generated, "FUN")[11] == "Pause"
+    assert legends_of(generated, "SYM")[12] == "°"  # moved from the corner, under §
+
+
+def test_right_thumbs_are_enter_then_delete(generated):
+    # Thumb row: 50-54 left (outer -> inner), 55-59 right (inner -> outer);
+    # 55 is the SYM key, 59 the NUM toggle.
+    base = legends_of(generated, "BASE")
+    assert base[56:59] == ["Enter", "Del", "AltGr"]
 
 
 def test_committed_data_is_up_to_date(generated):

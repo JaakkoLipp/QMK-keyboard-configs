@@ -17,18 +17,20 @@
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
-    /* BASE: Finnish QWERTY. Backspace on the right thumb, Å right of P. */
+    /* BASE: Finnish QWERTY. Backspace top right (where an ANSI board has it),
+       Enter and Delete on the right thumb, Å right of P. */
     [_BASE] = LAYOUT(
-    KC_ESC,  FI_1,    FI_2,    FI_3,    FI_4,    FI_5,                                FI_6,    FI_7,    FI_8,    FI_9,    FI_0,    FI_PLUS,
+    KC_ESC,  FI_1,    FI_2,    FI_3,    FI_4,    FI_5,                                FI_6,    FI_7,    FI_8,    FI_9,    FI_0,    KC_BSPC,
     KC_TAB,  FI_Q,    FI_W,    FI_E,    FI_R,    FI_T,                                FI_Y,    FI_U,    FI_I,    FI_O,    FI_P,    FI_ARNG,
     CTL_ESC, FI_A,    FI_S,    FI_D,    FI_F,    FI_G,                                FI_H,    FI_J,    FI_K,    FI_L,    FI_ODIA, FI_ADIA,
     KC_LSFT, FI_Z,    FI_X,    FI_C,    FI_V,    FI_B,    KC_MUTE,          KC_MPLY,  FI_N,    FI_M,    FI_COMM, FI_DOT,  FI_MINS, KC_RSFT,
-                      KC_LGUI, KC_LALT, KC_LCTL, KC_SPC,  MO(_NAV),         MO(_SYM), KC_BSPC, KC_ENT,  KC_ALGR, TG(_NUM)
+                      KC_LGUI, KC_LALT, KC_LCTL, KC_SPC,  MO(_NAV),         MO(_SYM), KC_ENT,  KC_DEL,  KC_ALGR, TG(_NUM)
     ),
 
-    /* NUM (toggle): numpad on the right, spreadsheet keys on the left. */
+    /* NUM (toggle): numpad on the right, spreadsheet keys on the left.
+       0 on the big thumb with Enter next to it; Backspace top right. */
     [_NUM] = LAYOUT(
-    _______, _______, _______, _______, _______, _______,                             KC_ESC,  KC_NUM,  KC_PSLS, KC_PAST, KC_PMNS, _______,
+    _______, _______, _______, _______, _______, _______,                             KC_ESC,  KC_NUM,  KC_PSLS, KC_PAST, KC_PMNS, KC_BSPC,
     _______, _______, KC_HOME, KC_UP,   KC_END,  KC_PGUP,                             FI_COMM, KC_P7,   KC_P8,   KC_P9,   KC_PPLS, _______,
     _______, KC_F2,   KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN,                             FI_DOT,  KC_P4,   KC_P5,   KC_P6,   KC_PPLS, _______,
     _______, C(KC_Z), C(KC_X), C(KC_C), C(KC_V), XXXXXXX, _______,          _______,  FI_EQL,  KC_P1,   KC_P2,   KC_P3,   KC_PENT, _______,
@@ -38,21 +40,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     /* SYM (hold right big thumb): the Finnish number row, one row down.
        Key under a digit = its Shift symbol; one row lower = its AltGr symbol.
        Unused printed symbols (¤ £ €, blank AltGr spots) became ~ * = ' +.
-       Top row: dead keys for accents (left) and typography (right). */
+       Top row: dead keys for accents (left) and typography (right); ° sits
+       under §. Backspace stays top right, like on every typing layer. */
     [_SYM] = LAYOUT(
-    FI_SECT, FI_ACUT, FI_GRV,  FI_DIAE, FI_CIRC, FI_TILD,                             FI_EURE, TY_NDSH, TY_MDSH, TY_RDQU, TY_RSQU, TY_DEG,
-    _______, FI_EXLM, FI_DQUO, FI_HASH, TILD_LIT,FI_PERC,                             FI_AMPR, FI_SLSH, FI_LPRN, FI_RPRN, FI_EQL,  FI_QUES,
+    FI_SECT, FI_ACUT, FI_GRV,  FI_DIAE, FI_CIRC, FI_TILD,                             FI_EURE, TY_NDSH, TY_MDSH, TY_RDQU, TY_RSQU, KC_BSPC,
+    TY_DEG,  FI_EXLM, FI_DQUO, FI_HASH, TILD_LIT,FI_PERC,                             FI_AMPR, FI_SLSH, FI_LPRN, FI_RPRN, FI_EQL,  FI_QUES,
     KC_BSPC, FI_QUOT, FI_AT,   FI_ASTR, FI_DLR,  FI_EQL,                              FI_PLUS, FI_LCBR, FI_LBRC, FI_RBRC, FI_RCBR, FI_BSLS,
     _______, FI_LABK, FI_RABK, FI_PIPE, GRV_LIT, CIRC_LIT,_______,          _______,  FI_MINS, ACUT_LIT,FI_SCLN, FI_COLN, FI_UNDS, _______,
                       _______, QK_LLCK, _______, _______, MO(_FUN),         _______,  _______, _______, _______, _______
     ),
 
-    /* NAV (hold left big thumb): F-keys on the number row (Fn+digit), arrows
-       right, held mods and editing left, delete-word on the bottom corners. */
+    /* NAV (hold left big thumb): F1-F10 on the digits (Fn+digit), F11 and F12
+       down the right edge under Backspace, arrows right, held mods and editing
+       left, delete-word on the bottom corners. */
     [_NAV] = LAYOUT(
-    _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
-    _______, ALT_TAB, C(KC_PGUP),C(KC_PGDN),A(KC_LEFT),A(KC_RGHT),                    KC_PGUP, KC_HOME, KC_UP,   KC_END,  KC_INS,  KC_F12,
-    _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, CW_TOGG,                             KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT, KC_DEL,  _______,
+    _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_BSPC,
+    _______, ALT_TAB, C(KC_PGUP),C(KC_PGDN),A(KC_LEFT),A(KC_RGHT),                    KC_PGUP, KC_HOME, KC_UP,   KC_END,  KC_INS,  KC_F11,
+    _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, CW_TOGG,                             KC_PGDN, KC_LEFT, KC_DOWN, KC_RGHT, KC_DEL,  KC_F12,
     _______, C(KC_Z), C(KC_X), C(KC_C), C(KC_V), OS_REDO, _______,          _______,  C(KC_BSPC),C(KC_LEFT),XXXXXXX,C(KC_RGHT),C(KC_DEL),_______,
                       _______, _______, _______, _______, _______,          MO(_FUN), _______, _______, QK_LLCK, _______
     ),

@@ -13,7 +13,7 @@ layers:
     - {t: "8"}
     - {t: "9"}
     - {t: "0"}
-    - {t: "+"}
+    - {t: "Bksp"}
     - {t: "Tab"}
     - {t: "Q"}
     - {t: "W"}
@@ -58,8 +58,8 @@ layers:
     - {t: "Space"}
     - {t: "NAV", s: "hold", type: mod}
     - {t: "SYM", s: "hold", type: mod}
-    - {t: "Bksp"}
     - {t: "Enter"}
+    - {t: "Del"}
     - {t: "AltGr", type: mod}
     - {t: "NUM", s: "toggle", type: mod}
   NUM:
@@ -74,7 +74,7 @@ layers:
     - {t: "/"}
     - {t: "*"}
     - {t: "-"}
-    - {type: trans}
+    - {t: "Bksp"}
     - {type: trans}
     - {type: trans}
     - {t: "Home"}
@@ -135,8 +135,8 @@ layers:
     - {t: "—"}
     - {t: "”"}
     - {t: "’"}
+    - {t: "Bksp"}
     - {t: "°"}
-    - {type: trans}
     - {t: "!"}
     - {t: "\""}
     - {t: "#"}
@@ -196,7 +196,7 @@ layers:
     - {t: "F8"}
     - {t: "F9"}
     - {t: "F10"}
-    - {t: "F11"}
+    - {t: "Bksp"}
     - {type: trans}
     - {t: "AltTab"}
     - {t: "Tab", s: "←"}
@@ -208,7 +208,7 @@ layers:
     - {t: "↑"}
     - {t: "End"}
     - {t: "Ins"}
-    - {t: "F12"}
+    - {t: "F11"}
     - {type: trans}
     - {t: "GUI", type: mod}
     - {t: "Alt", type: mod}
@@ -220,7 +220,7 @@ layers:
     - {t: "↓"}
     - {t: "→"}
     - {t: "Del"}
-    - {type: trans}
+    - {t: "F12"}
     - {type: trans}
     - {t: "Undo"}
     - {t: "Cut"}

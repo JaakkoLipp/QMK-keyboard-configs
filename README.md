@@ -17,6 +17,17 @@ Keymap: [`keyboards/mechboards/sofle/pro/keymaps/jaakkolipp`](keyboards/mechboar
 
 **Printable cheat sheet:** [`docs/cheatsheet.pdf`](docs/cheatsheet.pdf) (A4, all layers). Handy beside the keyboard while you learn the layout.
 
+### What's new in v2.1
+
+Backspace goes back where your fingers look for it.
+
+| Area | Change |
+|---|---|
+| Backspace | The top-right key, at the end of the number row where an ANSI keyboard has it. Same spot on BASE, NUM, SYM and NAV. |
+| Right thumb | Enter on the main key, Delete next to it. |
+| `+ ? \` | No BASE key any more: SYM+H, SYM+Å and SYM+Ä (`+` is also on NUM). |
+| NAV, SYM | F11 and F12 each moved one key down; SYM's `°` moved to the Tab spot, under `§`. |
+
 ### What's new in v2
 
 A focused round of keymap improvements and polish. BASE, the thumbs, NUM and the knobs are unchanged.
@@ -45,7 +56,9 @@ Yellow keys are held to reach the layer; empty keys fall through to the layer be
 ![BASE](docs/layers/base.svg)
 
 **BASE** keeps the normal Finnish QWERTY so laptop muscle memory still works. What changes:
-- Backspace moves to the right thumb.
+- **Backspace** is the top-right key, at the end of the number row as on an ANSI keyboard. It stays there on NUM, SYM and NAV.
+- The right thumb has **Enter**, with **Delete** next to it.
+- `+ ? \` are on SYM (H, Å, Ä) instead of a BASE key.
 - Esc sits top-left, Tab next to Q.
 - The Caps position is Esc when tapped and Ctrl when held.
 - Å is back to the right of P.
@@ -62,14 +75,17 @@ Yellow keys are held to reach the layer; empty keys fall through to the layer be
 
 \* Symbols you'd never use (¤, £, € and the empty AltGr spots) are swapped for frequent ones on strong home-row keys; `=` is on both G and P.
 
+The `+` column is the Finnish key right of 0. On this board that spot is Backspace, so `?` and `\` sit under Backspace.
+
 - **Bottom row:** `< > |` on Z X C (that key sits left of Z on a Finnish keyboard), and `` ` `` `^` `´` that type directly with no dead-key Space. `; : _` sit on `, . -`, exactly where Shift puts them, and `-` is on N for `->`.
-- **Row 0** holds the real dead keys for é ü ñ è ê on the left and Finnish typography on the right: `€ – — ” ’ °`. On Linux these use the Finnish layout's own AltGr combinations; on Windows they use Alt+numpad codes.
-- **Backspace** is on the Caps spot while SYM is held.
+- **Row 0** holds the real dead keys for é ü ñ è ê on the left and Finnish typography on the right: `€ – — ” ’`. `°` sits on the Tab spot, under `§`. On Linux these use the Finnish layout's own AltGr combinations; on Windows they use Alt+numpad codes.
+- **Backspace** is top right as on every typing layer, and also on the Caps spot while SYM is held.
 
 ![NAV](docs/layers/nav.svg)
 
 **NAV** layout:
-- **F-keys** on the number row, like a laptop's Fn+digit: F1–F10 under 1–0, F11 on `+` and F12 below it.
+- **F-keys** on the number row, like a laptop's Fn+digit: F1–F10 under 1–0. F11 and F12 run down the right edge, under Backspace.
+- **Backspace** stays top right, so NAV + D (Ctrl) + Backspace deletes a word.
 - **Arrows** form an inverted T. Home/End and PgUp/PgDn sit around them.
 - **Left home row = GUI Alt Ctrl Shift** (plain held modifiers, no timing). For example: hold NAV + D + F, then tap → to select a word.
 - **Bottom row:** Undo Cut Copy Paste Redo on the left; on the right, word jumps under ← and →, with **delete word** (Ctrl+Backspace, Ctrl+Delete) on the outer corners.
@@ -81,7 +97,7 @@ Yellow keys are held to reach the layer; empty keys fall through to the layer be
 
 **NUM** is a toggle, for longer data entry:
 - **Turning NumLock on:** switching the layer on also turns the computer's NumLock on if it was off.
-- **Thumbs:** 0 on the big thumb key; the decimal key types `,` (Finnish).
+- **Thumbs:** 0 on the big thumb key with Enter next to it; the decimal key types `,` (Finnish). Backspace is top right.
 - **Explicit keys:** `,`, `.` and `=` are on the right hand.
 - **Left hand:** arrows, Home/End, F2 (edit cell) and Undo/Cut/Copy/Paste.
 

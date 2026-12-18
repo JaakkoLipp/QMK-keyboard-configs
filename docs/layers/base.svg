@@ -191,7 +191,7 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(864, 54)" class="key keypos-11">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">+</text>
+<text x="0" y="0" class="key tap">Bksp</text>
 </g>
 <g transform="translate(27, 108)" class="key keypos-12">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
@@ -374,11 +374,11 @@ rect.mod { fill: #e0e7ff; }
 </g>
 <g transform="translate(621, 256)" class="key keypos-56">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Bksp</text>
+<text x="0" y="0" class="key tap">Enter</text>
 </g>
 <g transform="translate(675, 251)" class="key keypos-57">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key"/>
-<text x="0" y="0" class="key tap">Enter</text>
+<text x="0" y="0" class="key tap">Del</text>
 </g>
 <g transform="translate(729, 250)" class="key mod keypos-58">
 <rect rx="6" ry="6" x="-25" y="-25" width="50" height="50" class="key mod"/>
